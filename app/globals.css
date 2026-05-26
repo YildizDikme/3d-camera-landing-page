@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f3f3f3;
+  --ink: #0a0a0a;
+  --accent: #ff3b30;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Fixed full-viewport WebGL canvas behind the DOM */
+.scene-fixed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Sections sit above the canvas */
+.section-stack {
+  position: relative;
+  z-index: 10;
+}
+
+/* Her sahne tam olarak 1 viewport boyunda. Daha uzun yaparsak
+   (önceden 130vh denenmişti) blok dikey olarak sahne içinde ortalanır
+   ama VIEWPORT'a göre alt yarıda görünür — hero'da "Pro yazısı aşağı
+   kaymış" hissi tam buradan geliyordu. Yavaş scroll temposunu sahne
+   yüksekliğinden değil, GSAP ScrollTrigger'ın scrub değerinden alıyoruz. */
+.section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8vw;
+}
+
+@media (max-width: 1024px) {
+  /* MOBILE + TABLET LAYOUT — text TOP, camera BOTTOM (stacked, not
+     overlapping). Breakpoint extended from 768px to 1024px so iPad
+     portrait (768px) also gets this layout. Canvas was full-viewport;
+     here we pin it to the bottom 58vh. */
+  .scene-fixed {
+    top: auto;
+    bottom: 0;
+    height: 58vh;
+  }
+
+  .section {
+    /* flex-col so multi-child sections (section 3: text + stats) stack
+       vertically instead of side-by-side in row. padding-top: 16vh
+       pushes the text DOWN from the top edge so it sits in the
+       middle of the available upper area, not flush at the top. */
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 16vh 6vw 0 6vw;
+  }
+}
+
+/* Headline scale */
+.headline {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  /* Max indirildi (220 → 180) çünkü 220px'de "Pro" bloğu çok uzuyor ve
+     viewport ortasından yukarı doğru kayıyordu — şimdi blok kompakt
+     kalıyor ve "Pro" dikey ortada oturuyor. */
+  font-size: clamp(64px, 12vw, 180px);
+}
+
+.headline-md {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  font-size: clamp(48px, 9vw, 140px);
+}
+
+/* Final-section title — sized so "Interactive" (the longest line) fits
+   inside the right-column container at every viewport. Previously the
+   inline clamp(56px, 11vw, 180px) overflowed because at 180px "Interactive"
+   needs ~1500px of horizontal space. */
+.final-title {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  font-size: clamp(44px, 7.5vw, 112px);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(10, 10, 10, 0.55);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  background: #e0322a;
+}
+
+/* ---------- Loading screen ---------- */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.loading-screen--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-screen__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-screen__logo {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.loading-screen__caption {
+  margin-top: 14px;
+  font-size: 11px;
+  color: rgba(10, 10, 10, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.loading-screen__bar {
+  position: relative;
+  margin-top: 18px;
+  width: 180px;
+  height: 1px;
+  background: rgba(10, 10, 10, 0.08);
+  overflow: hidden;
+}
+
+.loading-screen__bar-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 35%;
+  background: var(--ink);
+  animation: loading-bar 1.6s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+}
+
+@keyframes loading-bar {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Screen-reader-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle radial gradient floor under model */
+.scene-floor {
+  position: fixed;
+  bottom: -20vh;
+  left: 50%;
+  width: 80vw;
+  height: 40vh;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0) 60%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
