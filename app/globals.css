@@ -102,10 +102,12 @@ body {
     margin-bottom: 0.5rem;
   }
 
-  /* Final section bloğunu canvas zone'unun altına it ki kamera arada
-     görünür kalsın, headline + button birlikte alt kısımda otursun. */
+  /* Final section text bloğu kameranın hemen altına gelir (canvas
+     bottom 72vh'ye yakın). 72vh idi → 60vh: text 12vh yukarı, kameraya
+     daha yakın. Üst üste binme riski yok çünkü canvas bottom 72vh'de
+     ve text top ~74vh'den başlıyor (section-y 14 + 60). */
   [data-section="final"] > div:first-child {
-    margin-top: 72vh;
+    margin-top: 60vh;
   }
 }
 
