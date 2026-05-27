@@ -52,25 +52,60 @@ body {
 }
 
 @media (max-width: 1024px) {
-  /* MOBILE + TABLET LAYOUT — text TOP, camera BOTTOM (stacked, not
-     overlapping). Breakpoint extended from 768px to 1024px so iPad
-     portrait (768px) also gets this layout. Canvas was full-viewport;
-     here we pin it to the bottom 58vh. */
+  /* MOBILE + TABLET LAYOUT — camera-webgi.vercel.app referansı.
+     Kamera viewport'un ORTASINDA (32-70vh), üst tarafta eyebrow +
+     headline, alt tarafta paragraph + CTA. Tek dikey kompozisyon —
+     text ve kamera artık "disconnected" değil.
+
+     Kurgu:
+       0vh   ─┬─ logo / header (fixed)
+              │
+       10vh  ─┼─ section padding-top başlangıcı
+              │  eyebrow
+              │  HEADLINE
+       30vh  ─┤
+              │  ← canvas zone başlangıcı
+              │
+              │      [3D CAMERA HERE]
+              │
+       70vh  ─┤  ← canvas zone bitişi
+              │  paragraph
+              │  CTA / button
+       95vh  ─┴─ section bottom
+  */
   .scene-fixed {
-    top: auto;
-    bottom: 0;
-    height: 58vh;
+    /* Canvas biraz aşağı (25vh→30vh) ki üstte text için daha rahat
+       yer kalsın. Yükseklik 42vh (yatay olarak text+kamera arası
+       hâlâ sıkı). */
+    top: 30vh;
+    bottom: auto;
+    height: 42vh;
   }
 
   .section {
-    /* flex-col so multi-child sections (section 3: text + stats) stack
-       vertically instead of side-by-side in row. padding-top: 16vh
-       pushes the text DOWN from the top edge so it sits in the
-       middle of the available upper area, not flush at the top. */
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 16vh 6vw 0 6vw;
+    /* padding-top 10vh → 14vh: text bloğu biraz aşağı kaydı, hem header
+       altında nefes alıyor hem kamera ile birleşik kompozisyon. */
+    padding: 14vh 6vw 4vh 6vw;
+  }
+
+  .section :is(h1, h2) {
+    margin-bottom: 42vh;
+  }
+
+  /* Final section ÖZEL: headline + button bitişik dursun, aralarında
+     canvas spacer'ı OLMASIN. (Section 6'da paragraph yok, button doğrudan
+     headline'ı takip etmeli.) */
+  [data-section="final"] h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Final section bloğunu canvas zone'unun altına it ki kamera arada
+     görünür kalsın, headline + button birlikte alt kısımda otursun. */
+  [data-section="final"] > div:first-child {
+    margin-top: 72vh;
   }
 }
 
@@ -210,7 +245,11 @@ body {
   border: 0;
 }
 
-/* Subtle radial gradient floor under model */
+/* Subtle radial gradient floor under model — "ambient" gölge.
+   Desktop: ekran tabanına yaslı (kamera oraya yakın oturuyor).
+   Mobil: canvas ortada (32-70vh) olduğu için gölge de oraya, kamera
+   alt sınırının az altına (~65vh) konumlanır. Her iki cihazda da çok
+   subtle — alfa 0.10-0.14, gradient hızla şeffaflaşır. */
 .scene-floor {
   position: fixed;
   bottom: -20vh;
@@ -220,9 +259,25 @@ body {
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.1) 0%,
     rgba(0, 0, 0, 0) 60%
   );
   z-index: 1;
   pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .scene-floor {
+    /* Mobilde kamera viewport ortasında (32-70vh); gölge tam altında
+       (60-78vh), daha dar ellipse ile subtle "lift" hissi verir. */
+    bottom: auto;
+    top: 60vh;
+    width: 55vw;
+    height: 18vh;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0) 65%
+    );
+  }
 }

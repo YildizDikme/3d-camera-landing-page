@@ -25,7 +25,7 @@ export default function Page() {
         <div className="scene-fixed">
           <SceneClient />
         </div>
-        <div className="scene-floor" aria-hidden />
+        {/* .scene-floor (subtle radial gölge) kaldırıldı — user'ın isteği. */}
 
         {/* Scrollable DOM sections sit above the canvas */}
         <div className="section-stack">

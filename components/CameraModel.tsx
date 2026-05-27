@@ -302,6 +302,11 @@ export default function CameraModel() {
       const isMobile = window.matchMedia("(max-width: 1023px)").matches;
       const ps = isMobile ? MOBILE_POSITION_FACTOR : 1;
       const ss = isMobile ? MOBILE_SCALE_FACTOR : 1;
+      // Mobilde camera'yı dikey olarak biraz yukarı çek. Three.js'te Y+
+      // ekranda yukarıya gider. +0.3 world unit ≈ 6vh ekran yükselmesi.
+      // Hero'da camera canvas merkezinden 47vh → 42vh'e çıkar; final'de
+      // kamera daha "ortada-üst" durur, altındaki text bloğuna nefes alır.
+      const yOffset = isMobile ? 0.3 : 0;
       const hero = SCROLL_STATES[0];
 
       // ---------- INTRO: slow Y-axis turntable into the hero pose ----------
@@ -323,7 +328,7 @@ export default function CameraModel() {
       //   scale    : EXACTLY hero.scale (no scale pop)
       g.position.set(
         hero.position[0] * ps,
-        hero.position[1] * ps,
+        hero.position[1] * ps + yOffset,
         hero.position[2] * ps
       );
       g.rotation.set(
@@ -427,7 +432,7 @@ export default function CameraModel() {
             group.position,
             {
               x: next.position[0] * ps,
-              y: next.position[1] * ps,
+              y: next.position[1] * ps + yOffset,
               z: next.position[2] * ps,
             },
             at

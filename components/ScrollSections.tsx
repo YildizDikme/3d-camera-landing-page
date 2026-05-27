@@ -12,7 +12,10 @@ export default function ScrollSections() {
         data-section="hero"
         className="section relative"
       >
-        <div className="max-w-[640px] md:max-w-[52%]">
+        {/* Mobil + tablet: text-center (kamera viewport ortasında, text de
+            ortalanmalı ki tek dikey kompozisyon olsun). Desktop (lg:): text
+            sola yaslı kalır — orijinal desktop tasarımı. */}
+        <div className="max-w-[640px] md:max-w-[52%] text-center lg:text-left mx-auto lg:mx-0">
           <p className="eyebrow mb-6" data-hero-text>
             Always shoot like a
           </p>
@@ -20,7 +23,7 @@ export default function ScrollSections() {
             Pro
           </h1>
           <p
-            className="mt-8 max-w-md text-base md:text-lg text-ink/70 leading-relaxed"
+            className="mt-8 max-w-md mx-auto lg:mx-0 text-base md:text-lg text-ink/70 leading-relaxed"
             data-hero-text
           >
             Discover our most advanced camera and lens series yet. Blazing fast
@@ -41,16 +44,15 @@ export default function ScrollSections() {
         </div>
       </section>
 
-      {/* 2. LENS CLOSE-UP — kamera scale'i 2.55 → 2.2'ye indirildi
-          (state 1, scrollStates.ts), metin de mt-[6vh] ile biraz aşağı
-          alındı ki "Glass. Refined." artık kamera gövdesinin üstüne
-          binmesin. */}
+      {/* 2. LENS CLOSE-UP — mt-[6vh] sadece desktop'ta (mobile'da
+          headline'ın margin-bottom'u zaten canvas zone'u yönetiyor;
+          mobil mt eklersek text canvas'a sokulur). */}
       <section
         id="features"
         data-section="closeup"
         className="section relative justify-end"
       >
-        <div className="max-w-[420px] text-right md:text-left md:max-w-[40%] md:ml-auto mt-[6vh]">
+        <div className="max-w-[420px] text-right md:text-left md:max-w-[40%] md:ml-auto lg:mt-[6vh]">
           <p className="eyebrow mb-4">Optical engineering</p>
           <h2 className="headline-md text-ink">
             Glass.
@@ -140,10 +142,10 @@ export default function ScrollSections() {
         className="section relative"
       >
         {/* Mobile + tablet (<1024px): yatay olarak ortalanır
-            (justify-center + text-center), text bloğu mt-[8vh] ile biraz
-            aşağı çekilir (kameraya yaklaşır). Desktop (lg:+): orijinal
-            sağ-hizalı kompozisyon. */}
-        <div className="w-full flex items-center justify-center lg:justify-end mt-[8vh] lg:mt-0">
+            (justify-center + text-center). mt-[8vh] kaldırıldı çünkü
+            yeni layout'ta headline'ın margin-bottom'u canvas zone'unu
+            zaten yönetiyor. Desktop (lg:+): orijinal sağ-hizalı. */}
+        <div className="w-full flex items-center justify-center lg:justify-end">
           <div className="text-center lg:text-right max-w-[85%] lg:max-w-[min(520px,46vw)] w-full">
             <p className="eyebrow mb-4">Experience it</p>
             <h2 className="final-title text-ink">

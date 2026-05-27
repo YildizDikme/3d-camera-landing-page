@@ -71,10 +71,15 @@ export const SCROLL_STATES: ScrollState[] = [
   },
 ];
 
-// Mobile + tablet adjustments — pull positions HARD toward center so the
-// camera doesn't stick to either edge of the bottom canvas zone, and
-// scale slightly smaller so the lens doesn't crop into the viewport
-// edges. Desktop is unaffected (multipliers gated by isMobile in
-// CameraModel.tsx — currently matchMedia "(max-width: 1023px)").
-export const MOBILE_SCALE_FACTOR = 0.55;
-export const MOBILE_POSITION_FACTOR = 0.2;
+// Mobile + tablet: animasyon arkı korunuyor ama daha merkez yerleşim.
+// Position factor 0.3 = desktop'ın %30'u kadar yatay sweep — kamera
+// her state'te ekran ortasına çok daha yakın oturuyor, hiçbir kenara
+// "yapışmıyor".
+//   hero  x:  0.75 * 0.3 = +0.225 (slight sağ)
+//   close x: -0.75 * 0.3 = -0.225 (slight sol)
+//   front x: -0.30 * 0.3 = -0.09  (~orta)
+//   back  x:  0.60 * 0.3 = +0.18  (slight sağ)
+//   final x: -0.95 * 0.3 = -0.285 (slight sol)
+// Scale 0.9 aynı kaldı; model dolgun.
+export const MOBILE_SCALE_FACTOR = 0.9;
+export const MOBILE_POSITION_FACTOR = 0.3;
