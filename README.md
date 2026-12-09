@@ -4,6 +4,8 @@ A scroll-driven product page for a concept camera, LUMEN Pro. A real-time 3D cam
 
 ![The LUMEN Pro camera rendered in 3D on the hero section](docs/preview.png)
 
+▶ **Video (Turkish):** [building this page with Claude](https://youtu.be/iYwCzKy6W40)
+
 ## What happens on the page
 
 - **Six sections, six poses.** Hero, optical engineering, performance, compact body, vari-angle display and a final call to action. Each section has its own target position, rotation and scale for the model in `components/scrollStates.ts`.
